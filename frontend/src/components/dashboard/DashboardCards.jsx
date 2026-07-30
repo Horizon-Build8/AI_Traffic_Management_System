@@ -1,114 +1,123 @@
-import {
-  RiCarLine,
-  RiTrafficLightLine,
-  RiTimerFlashLine,
-  RiRobot2Line,
-  RiRoadMapLine,
-  RiBarChartBoxLine,
-} from "react-icons/ri";
+import { 
+  FiTruck, 
+  FiActivity, 
+  FiClock, 
+  FiAlertTriangle, 
+  FiCpu, 
+  FiCheckCircle 
+} from 'react-icons/fi';
 
-const cards = [
+const metrics = [
   {
-    title: "Vehicles",
-    value: "1,284",
-    change: "+12%",
-    color: "text-blue-400",
-    bg: "bg-blue-500/10",
-    icon: RiCarLine,
+    id: 'vehicles',
+    title: 'Total Vehicles',
+    value: '142',
+    unit: 'in active zone',
+    change: '+12% vs avg',
+    isIncrease: true,
+    icon: FiTruck,
+    color: 'text-blue-500',
+    bgColor: 'bg-blue-500/10',
+    borderColor: 'border-blue-500/20',
   },
   {
-    title: "Signals",
-    value: "16",
-    change: "Active",
-    color: "text-green-400",
-    bg: "bg-green-500/10",
-    icon: RiTrafficLightLine,
+    id: 'signals',
+    title: 'Active Signals',
+    value: '4 / 4',
+    unit: 'intersection nodes',
+    status: 'All Online',
+    icon: FiActivity,
+    color: 'text-emerald-500',
+    bgColor: 'bg-emerald-500/10',
+    borderColor: 'border-emerald-500/20',
   },
   {
-    title: "Avg Wait",
-    value: "18s",
-    change: "-8%",
-    color: "text-yellow-400",
-    bg: "bg-yellow-500/10",
-    icon: RiTimerFlashLine,
+    id: 'waitTime',
+    title: 'Avg Waiting Time',
+    value: '34.2s',
+    unit: 'per lane',
+    change: '-18% optimized',
+    isIncrease: false,
+    icon: FiClock,
+    color: 'text-amber-500',
+    bgColor: 'bg-amber-500/10',
+    borderColor: 'border-amber-500/20',
   },
   {
-    title: "AI Accuracy",
-    value: "98%",
-    change: "+2%",
-    color: "text-cyan-400",
-    bg: "bg-cyan-500/10",
-    icon: RiRobot2Line,
+    id: 'congestion',
+    title: 'Congestion Level',
+    value: 'Moderate',
+    unit: '38% capacity',
+    status: 'Stable',
+    icon: FiAlertTriangle,
+    color: 'text-yellow-500',
+    bgColor: 'bg-yellow-500/10',
+    borderColor: 'border-yellow-500/20',
   },
   {
-    title: "Congestion",
-    value: "32%",
-    change: "Stable",
-    color: "text-orange-400",
-    bg: "bg-orange-500/10",
-    icon: RiRoadMapLine,
+    id: 'aiConfidence',
+    title: 'AI Confidence',
+    value: '94.8%',
+    unit: 'Random Forest model',
+    status: 'Optimal',
+    icon: FiCpu,
+    color: 'text-purple-500',
+    bgColor: 'bg-purple-500/10',
+    borderColor: 'border-purple-500/20',
   },
   {
-    title: "Predictions",
-    value: "842",
-    change: "Today",
-    color: "text-purple-400",
-    bg: "bg-purple-500/10",
-    icon: RiBarChartBoxLine,
+    id: 'greenLane',
+    title: 'Current Green Lane',
+    value: 'Lane 2 (North)',
+    unit: '22s remaining',
+    status: 'Active',
+    icon: FiCheckCircle,
+    color: 'text-emerald-400',
+    bgColor: 'bg-emerald-400/10',
+    borderColor: 'border-emerald-400/20',
   },
 ];
 
 export default function DashboardCards() {
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-6 gap-6">
-
-      {cards.map((card) => {
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      {metrics.map((card) => {
         const Icon = card.icon;
-
         return (
           <div
-            key={card.title}
-            className="bg-slate-900 border border-slate-800 rounded-2xl p-6 hover:border-blue-500 transition-all duration-300 hover:-translate-y-1"
+            key={card.id}
+            className={`bg-[#111827] border ${card.borderColor} rounded-xl p-5 flex flex-col justify-between hover:border-slate-700 transition-all shadow-sm`}
           >
-
-            <div className="flex items-center justify-between">
-
+            <div className="flex items-start justify-between">
               <div>
-
-                <p className="text-slate-400 text-sm">
+                <p className="text-xs font-medium text-slate-400 uppercase tracking-wider">
                   {card.title}
                 </p>
-
-                <h2 className={`text-4xl font-bold mt-3 ${card.color}`}>
+                <h3 className="text-2xl font-bold text-[#F8FAFC] mt-2">
                   {card.value}
-                </h2>
-
+                </h3>
               </div>
-
-              <div
-                className={`w-16 h-16 rounded-2xl flex items-center justify-center ${card.bg}`}
-              >
-                <Icon className={`text-3xl ${card.color}`} />
+              <div className={`p-3 rounded-lg ${card.bgColor} ${card.color}`}>
+                <Icon className="w-6 h-6" />
               </div>
-
             </div>
 
-            <div className="mt-6 flex justify-between items-center">
-
-              <span className="text-green-400 text-sm font-semibold">
-                {card.change}
-              </span>
-
-              <span className="text-slate-500 text-xs">
-                Live
-              </span>
-
+            <div className="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs">
+              <span className="text-slate-400">{card.unit}</span>
+              {card.change && (
+                <span className={card.isIncrease ? 'text-amber-400' : 'text-emerald-400'}>
+                  {card.change}
+                </span>
+              )}
+              {card.status && (
+                <span className="text-emerald-400 font-medium">
+                  {card.status}
+                </span>
+              )}
             </div>
-
           </div>
         );
       })}
-
     </div>
   );
 }
